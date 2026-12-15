@@ -1,3 +1,8 @@
+/*  Purpose:    Handson C for refreshing syntax and concepts.
+**  Date:       12-Dec-2026
+**  Author:     iAmey
+*/
+
 #include <stdio.h>
 
 void showData(int data[5])
