@@ -6,13 +6,16 @@
 #include <stdio.h>
 
 void showData(int data[5])
-{//showing input data:
+{
+    int sum = 0;
+
+    //showing input data:
     for (int i = 0; i < 5; i++)
     {
+        sum = sum + data[i];
         printf("\t %d,", data[i]);
     }
 }
-
 
 void sortArray(int data[5])
 {
@@ -32,32 +35,62 @@ void sortArray(int data[5])
     showData(data);
 }
 
+void processData(int data[5])
+{
+    int sum = 0;
+
+    //showing input data:
+    for (int i = 0; i < 5; i++)
+    {
+        sum = sum + data[i];
+        // printf("\t %d,", data[i]);
+    }
+    printf("\nSum: %d", sum);
+    processData(data);
+    printf("\n\t Minimum: %d, Maximum: %d, Average: %d", data[0], data[4], sum / 5);
+}
+
+
 int main()
 {
     printf("Revisiting C:\n");
     char choice = ' ';
     int data[5];
 
-    while (choice != '0')
-    {
-        // Menu
-        printf("\n\t0. Exit\n\t1. Sort an Array.\n\t2. Arithmatic Operations.\n\n\tEnter your choice: ");
-        scanf("%c", &choice);
-
+    while (true)
+    {    
+        printf("\n\nEnter 5 numbers as data, separated by an Enter:");        
         for (int i = 0; i < 5; i++)
         {
             /* code */
             printf("%d. ", i);
             scanf("%d", &data[i]);
         }
-
-        if (choice = '1')
-        {
-            sortArray(data);
-        }
-
+        // Menu
         printf("\n\t0. Exit\n\t1. Sort an Array.\n\t2. Arithmatic Operations.\n\n\tEnter your choice: ");
-        scanf("%c", &choice);                
+        scanf(" %c", &choice);
+
+        printf("User Entered choice: %c", choice);
+
+        switch (choice)
+        {
+        case '0':
+            printf("Exiting...");
+            return 0;
+        
+        case '1':
+            printf("Sorting...");
+            sortArray(data);
+            break;
+        
+        case '2':
+            printf("Performing Arithmatic operations...");
+            processData(data);
+            break;
+
+        default:
+            break;
+        }            
     }
     return 0;
 }
