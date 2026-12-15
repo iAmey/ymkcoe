@@ -5,37 +5,42 @@
 
 #include <stdio.h>
 
+#define SIZE 5
+
 char choice = ' ';
-int data[5];
+int data[SIZE];
 
 void getData()
 {
     printf("\n\nEnter 5 numbers as data, separated by an Enter:");        
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < SIZE; i++)
     {
         /* code */
         printf("%d. ", i);
-        scanf("%d", &data[i]);
+        //scanf("%d", &data[i]);
+        if (scanf("%d", &data[i]) != 1)
+        {
+            printf("Invalid input!\n");
+            return;
+        }
     }
 }
 
 void showData()
 {
-    int sum = 0;
 
     //showing input data:
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < SIZE; i++)
     {
-        sum = sum + data[i];
         printf("\t %d,", data[i]);
     }
 }
 
 void sortArray()
 {
-    for (size_t i = 0; i < 5 - 1; i++)
+    for (size_t i = 0; i < SIZE - 1; i++)
     {
-        for (size_t j = 0; j < 5 - 1 - i; j++)
+        for (size_t j = 0; j < SIZE - 1 - i; j++)
         {
             if (data[j] > data[j + 1])
             {
@@ -49,6 +54,7 @@ void sortArray()
     showData();
 }
 
+/*
 void processData()
 {
     int sum = 0;
@@ -59,11 +65,35 @@ void processData()
         sum = sum + data[i];
         // printf("\t %d,", data[i]);
     }
+    sortArray();
     printf("\nSum: %d", sum);
-    processData();
     printf("\n\t Minimum: %d, Maximum: %d, Average: %d", data[0], data[4], sum / 5);
 }
+*/
+void processData()
+{
+    int sum = 0;
+    int minimum = data[0];
+    int maximum = data[0];
 
+    for (int i = 0; i < SIZE; i++)
+    {
+        sum += data[i];
+
+        if (data[i] < minimum)
+            minimum = data[i];
+
+        if (data[i] > maximum)
+            maximum = data[i];
+    }
+
+    printf("\nSum     : %d", sum);
+    printf("\nMinimum : %d", minimum);
+    printf("\nMaximum : %d", maximum);
+    printf("\nAverage : %.2f", (float)sum / SIZE);
+}
+
+/*
 void isPrime(int userNumber)
 {
     int divisor[] = {2, 3, 5, 7, 9, 11, 13};
@@ -94,6 +124,21 @@ void isPrime(int userNumber)
     }
     
 }
+*/
+
+int isPrime(int number)
+{
+    if (number <= 1)
+        return 0;
+
+    for (int i = 2; i * i <= number; i++)
+    {
+        if (number % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
 
 int getFactorial(int number)
 {
@@ -116,12 +161,12 @@ void showMenu()
 
 int main()
 {
-    printf("Revisiting C:\n");   
+    printf("Revisiting C:\n");
     int userInput;
     
     showMenu();
 
-    while (true)
+    while (1)
     {
         switch (choice)
         {
@@ -143,22 +188,51 @@ int main()
 
         case '3':
             printf("\nEnter a number to check it's prime or not: ");
-            scanf(" %d", &userInput);
-            isPrime(userInput);
+            // scanf("%d", &userInput);
+            if (scanf("%d", &userInput) != 1)
+            {
+                printf("Invalid input!\n");
+                break;
+            }
+            int prime = isPrime(userInput);
+            if (prime == 1)
+            {
+                printf("\n%d is prime.", userInput);
+            }
+            else
+            {
+                printf("\n%d is not a prime.", userInput);
+            }
             break;
-        
+/*        
         case '4':
             printf("\nEnter a number to get its factorial: ");
-            scanf(" %d", &userInput);
-            int factorial = getFactorial(userInput);
-            printf("\nFactorial is %d", factorial);
+            // scanf("%d", &userInput);
+            if (scanf("%d", &userInput) != 1)
+            {
+                printf("Invalid input!\n");
+                continue;
+            }
+            else
+            {
+                int factorial = getFactorial(userInput);
+                printf("\nFactorial is %d", factorial);
+            }
             break;
-        
+*/
+            case '4':
+            {
+                printf("\nEnter a number to get its factorial: ");
+                scanf("%d", &userInput);
+
+                int factorial = getFactorial(userInput);
+                printf("\nFactorial is %d", factorial);
+                break;
+            }
         default:
             break;
         }
 
         showMenu();
     }
-    return 0;
 }
